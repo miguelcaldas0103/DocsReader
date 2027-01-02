@@ -10,5 +10,6 @@ import (
 func main() {
 	log.Println("Server initialized.")
 	http.HandleFunc("/health", api.Health)
+	http.HandleFunc("POST /upload", api.ReadFile)
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
